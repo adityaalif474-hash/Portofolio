@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Tambahkan class fade-in ke elemen yang ingin dianimasikan
     const animatedElements = document.querySelectorAll(
-        '.skill-card, .project-card, .stat, .contact-item'
+        '.section-title, .about-text, .skill-card, .project-card, .stat, .contact-item, .contact-form'
     );
 
     animatedElements.forEach(el => {
