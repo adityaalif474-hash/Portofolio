@@ -4,6 +4,54 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis = null;
+
+    if (!prefersReducedMotion && window.Lenis) {
+        lenis = new window.Lenis({ autoRaf: true });
+    }
+
+    if (!prefersReducedMotion && window.gsap) {
+        const heroTimeline = window.gsap.timeline({
+            defaults: { ease: 'power3.out' }
+        });
+
+        heroTimeline
+            .from('.hero-text > *', {
+                opacity: 0,
+                y: 24,
+                duration: 0.65,
+                stagger: 0.08
+            })
+            .from('.hero-image', {
+                opacity: 0,
+                scale: 0.92,
+                duration: 0.8
+            }, '-=0.45');
+    }
+
+    if (!prefersReducedMotion && window.Motion && window.Motion.animate && window.Motion.inView) {
+        const motionElements = document.querySelectorAll(
+            '.section-title, .about-text, .skill-card, .project-card, .contact-item, .contact-form'
+        );
+
+        motionElements.forEach((element, index) => {
+            element.classList.add('motion-reveal');
+
+            window.Motion.inView(element, () => {
+                window.Motion.animate(
+                    element,
+                    { opacity: 1, y: 0 },
+                    {
+                        duration: 0.7,
+                        delay: (index % 4) * 0.08,
+                        ease: 'easeOut'
+                    }
+                );
+            }, { margin: '0px 0px -80px 0px' });
+        });
+    }
+
     // ==========================================
     // 1. MOBILE MENU TOGGLE
     // ==========================================
@@ -89,37 +137,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-
-    // ==========================================
-    // 4. SCROLL ANIMATION (FADE IN)
-    // ==========================================
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    // Tambahkan class fade-in ke elemen yang ingin dianimasikan
-    const animatedElements = document.querySelectorAll(
-        '.section-title, .about-text, .skill-card, .project-card, .stat, .contact-item, .contact-form'
-    );
-
-    animatedElements.forEach(el => {
-        el.classList.add('fade-in');
-        observer.observe(el);
+        if (lenis) {
+            lenis.scrollTo(0);
+        } else {
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+        }
     });
 
     // ==========================================
@@ -186,11 +211,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const target = document.querySelector(targetId);
             if (target) {
                 e.preventDefault();
-                const offsetTop = target.offsetTop - 70;
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
+
+                if (lenis) {
+                    lenis.scrollTo(target, { offset: -70 });
+                } else {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                    });
+                }
             }
         });
     });
