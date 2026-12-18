@@ -4,13 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#667eea">
-    <meta name="description" content="Portfolio Developer Profesional">
+    <meta name="description" content="Portofolio Aditya Alif Fahresi, Full Stack Developer yang membangun aplikasi web responsif dengan Laravel, PHP, JavaScript, dan database relasional.">
+    <meta name="author" content="Aditya Alif Fahresi">
+    <link rel="canonical" href="https://example.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aditya Alif Fahresi | Full Stack Developer">
+    <meta property="og:description" content="Portofolio proyek dan keterampilan Aditya Alif Fahresi, Full Stack Developer.">
+    <meta property="og:url" content="https://example.com/">
+    <meta property="og:image" content="https://example.com/assets/images/formal.webp">
+    <meta property="og:image:alt" content="Aditya Alif Fahresi, Full Stack Developer">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aditya Alif Fahresi | Full Stack Developer">
+    <meta name="twitter:description" content="Portofolio proyek dan keterampilan Aditya Alif Fahresi.">
+    <meta name="twitter:image" content="https://example.com/assets/images/formal.webp">
     <title>Aditya Alif Fahresi | Full Stack Developer</title>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Aditya Alif Fahresi",
+            "jobTitle": "Full Stack Developer",
+            "url": "https://example.com/",
+            "image": "https://example.com/assets/images/formal.webp",
+            "sameAs": [
+                "https://github.com/adityaalif474-hash",
+                "https://www.linkedin.com/in/aditya-alif-fahresi-09b0a021b/",
+                "https://twitter.com/AdityaAlifFahr"
+            ],
+            "knowsAbout": [
+                "Laravel",
+                "PHP",
+                "JavaScript",
+                "Python",
+                "MySQL",
+                "PostgreSQL",
+                "REST API"
+            ]
+        }
+    </script>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.31/dist/lenis.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome CSS is pinned; SRI protects the stylesheet from CDN tampering. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
 </head>
 <body>
+
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Progres halaman" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 
     <!-- NAVBAR -->
     <header class="header">
@@ -21,8 +59,12 @@
                 <li><a href="#about" class="nav-link">Tentang</a></li>
                 <li><a href="#skills" class="nav-link">Skill</a></li>
                 <li><a href="#projects" class="nav-link">Proyek</a></li>
+                <li><a href="#experience" class="nav-link">Pengalaman</a></li>
                 <li><a href="#contact" class="nav-link">Kontak</a></li>
             </ul>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
             <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
                 <span></span>
                 <span></span>
@@ -37,14 +79,15 @@
             <div class="hero-text">
                 <p class="greeting">Halo, saya</p>
                 <h1 class="hero-title">Aditya Alif <span class="highlight">Fahresi</span></h1>
-                <h2 class="hero-subtitle">Full Stack Developer</h2>
+                <h2 class="hero-subtitle" aria-label="Full Stack Developer, Web Enthusiast, Problem Solver"><span id="typewriterText" aria-hidden="true">Full Stack Developer</span><span class="typewriter-cursor" aria-hidden="true"></span></h2>
                 <p class="hero-desc">
                     Saya membangun aplikasi web yang cepat, responsif, dan user-friendly
                     dengan teknologi modern. Siap membantu mewujudkan ide digital Anda.
                 </p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+                    <a href="#projects" class="btn btn-primary magnetic-button">Lihat Proyek</a>
                     <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+                    <a href="assets/cv-aditya.pdf" class="btn btn-outline" download>Download CV</a>
                 </div>
                 <div class="hero-social">
                     <a href="https://github.com/adityaalif474-hash" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -54,7 +97,7 @@
             </div>
             <div class="hero-image">
                 <div class="image-wrapper">
-                    <img src="assets/images/formal.webp" data-fallback="assets/images/formal.jpg" alt="Aditya Alif Fahresi">
+                    <img src="assets/images/formal.webp" data-fallback="assets/images/formal.jpg" alt="Foto profil Aditya Alif Fahresi" width="1911" height="2547" loading="eager" fetchpriority="high" decoding="async">
                 </div>
             </div>
         </div>
@@ -78,15 +121,15 @@
                     </p>
                     <div class="about-stats">
                         <div class="stat">
-                            <h3>5+</h3>
+                            <h3><span class="counter" data-target="5" data-suffix="+">5+</span></h3>
                             <p>Proyek Selesai</p>
                         </div>
                         <div class="stat">
-                            <h3>2</h3>
+                            <h3><span class="counter" data-target="2" data-suffix="">2</span></h3>
                             <p>Tahun Pengalaman</p>
                         </div>
                         <div class="stat">
-                            <h3>10+</h3>
+                            <h3><span class="counter" data-target="10" data-suffix="+">10+</span></h3>
                             <p>Klien Puas</p>
                         </div>
                     </div>
@@ -99,39 +142,80 @@
     <section class="skills section" id="skills">
         <div class="container">
             <h2 class="section-title">Skill & <span class="highlight">Teknologi</span></h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <i class="fab fa-html5"></i>
-                    <h3>HTML5</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-css3-alt"></i>
-                    <h3>CSS3</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-js"></i>
-                    <h3>JavaScript</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-bootstrap"></i>
-                    <h3>Bootstrap</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-php"></i>
-                    <h3>PHP</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-python"></i>
-                    <h3>Python</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-git-alt"></i>
-                    <h3>Git</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fab fa-laravel"></i>
-                    <h3>Laravel</h3>
-                </div>
+            <div class="skill-tabs" role="tablist" aria-label="Kategori skill">
+                <button class="skill-tab" id="tab-frontend" type="button" role="tab" aria-selected="true" aria-controls="skills-frontend" tabindex="0">Frontend</button>
+                <button class="skill-tab" id="tab-backend" type="button" role="tab" aria-selected="false" aria-controls="skills-backend" tabindex="-1">Backend &amp; Database</button>
+                <button class="skill-tab" id="tab-tools" type="button" role="tab" aria-selected="false" aria-controls="skills-tools" tabindex="-1">Tools &amp; Deployment</button>
+            </div>
+            <div class="skills-panel skills-grid" id="skills-frontend" role="tabpanel" aria-labelledby="tab-frontend">
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-html">
+                    <i class="fab fa-html5" aria-hidden="true"></i><h3>HTML5</h3>
+                    <span class="skill-tooltip" id="tip-html" role="tooltip"><strong>Mahir</strong><span>Proyek: seluruh proyek web</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-css">
+                    <i class="fab fa-css3-alt" aria-hidden="true"></i><h3>CSS3</h3>
+                    <span class="skill-tooltip" id="tip-css" role="tooltip"><strong>Mahir</strong><span>Proyek: seluruh proyek web</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-js">
+                    <i class="fab fa-js" aria-hidden="true"></i><h3>JavaScript</h3>
+                    <span class="skill-tooltip" id="tip-js" role="tooltip"><strong>Menengah</strong><span>Proyek: interaksi portofolio &amp; dashboard</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-react">
+                    <i class="fab fa-react" aria-hidden="true"></i><h3>React</h3>
+                    <span class="skill-tooltip" id="tip-react" role="tooltip"><strong>Menengah</strong><span>Proyek: E-Commerce Platform</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-vue">
+                    <i class="fab fa-vuejs" aria-hidden="true"></i><h3>Vue.js</h3>
+                    <span class="skill-tooltip" id="tip-vue" role="tooltip"><strong>Menengah</strong><span>Proyek: Analytics Dashboard</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-bootstrap">
+                    <i class="fab fa-bootstrap" aria-hidden="true"></i><h3>Bootstrap</h3>
+                    <span class="skill-tooltip" id="tip-bootstrap" role="tooltip"><strong>Menengah</strong><span>Proyek: antarmuka web responsif</span></span>
+                </article>
+            </div>
+            <div class="skills-panel skills-grid" id="skills-backend" role="tabpanel" aria-labelledby="tab-backend" hidden>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-php">
+                    <i class="fab fa-php" aria-hidden="true"></i><h3>PHP</h3>
+                    <span class="skill-tooltip" id="tip-php" role="tooltip"><strong>Mahir</strong><span>Proyek: SafeEdu</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-laravel">
+                    <i class="fab fa-laravel" aria-hidden="true"></i><h3>Laravel</h3>
+                    <span class="skill-tooltip" id="tip-laravel" role="tooltip"><strong>Mahir</strong><span>Proyek: SafeEdu</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-python">
+                    <i class="fab fa-python" aria-hidden="true"></i><h3>Python</h3>
+                    <span class="skill-tooltip" id="tip-python" role="tooltip"><strong>Menengah</strong><span>Proyek terkait: belum dicantumkan</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-mysql">
+                    <i class="fas fa-database" aria-hidden="true"></i><h3>MySQL</h3>
+                    <span class="skill-tooltip" id="tip-mysql" role="tooltip"><strong>Mahir</strong><span>Proyek: SafeEdu</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-postgres">
+                    <i class="fas fa-database" aria-hidden="true"></i><h3>PostgreSQL</h3>
+                    <span class="skill-tooltip" id="tip-postgres" role="tooltip"><strong>Menengah</strong><span>Proyek terkait: belum dicantumkan</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-rest">
+                    <i class="fas fa-code" aria-hidden="true"></i><h3>REST API</h3>
+                    <span class="skill-tooltip" id="tip-rest" role="tooltip"><strong>Menengah</strong><span>Proyek terkait: integrasi API web</span></span>
+                </article>
+            </div>
+            <div class="skills-panel skills-grid" id="skills-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-git">
+                    <i class="fab fa-git-alt" aria-hidden="true"></i><h3>Git</h3>
+                    <span class="skill-tooltip" id="tip-git" role="tooltip"><strong>Mahir</strong><span>Proyek: seluruh proyek</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-docker">
+                    <i class="fab fa-docker" aria-hidden="true"></i><h3>Docker</h3>
+                    <span class="skill-tooltip" id="tip-docker" role="tooltip"><strong>Menengah</strong><span>Proyek terkait: belum dicantumkan</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-postman">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i><h3>Postman</h3>
+                    <span class="skill-tooltip" id="tip-postman" role="tooltip"><strong>Menengah</strong><span>Proyek: pengujian REST API</span></span>
+                </article>
+                <article class="skill-card tilt-card" tabindex="0" aria-describedby="tip-linux">
+                    <i class="fab fa-linux" aria-hidden="true"></i><h3>Linux / cPanel</h3>
+                    <span class="skill-tooltip" id="tip-linux" role="tooltip"><strong>Menengah</strong><span>Proyek: deployment aplikasi web</span></span>
+                </article>
             </div>
         </div>
     </section>
@@ -140,64 +224,124 @@
     <section class="projects section" id="projects">
         <div class="container">
             <h2 class="section-title">Proyek <span class="highlight">Terbaru</span></h2>
+            <div class="project-filters" role="group" aria-label="Filter proyek berdasarkan teknologi">
+                <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Semua</button>
+                <button class="filter-btn" type="button" data-filter="laravel" aria-pressed="false">Laravel</button>
+                <button class="filter-btn" type="button" data-filter="php" aria-pressed="false">PHP</button>
+                <button class="filter-btn" type="button" data-filter="react-vue" aria-pressed="false">React/Vue</button>
+                <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python</button>
+            </div>
             <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/images/project-1.jpg" alt="E-Commerce">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link" aria-label="Lihat E-Commerce Platform"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link" aria-label="Kode E-Commerce Platform di GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>E-Commerce Platform</h3>
-                        <p>Platform belanja online dengan fitur pembayaran dan dashboard admin.</p>
-                        <div class="project-tags">
+                <button class="project-card tilt-card" type="button" data-project="ecommerce" data-technologies="react" aria-haspopup="dialog" aria-label="Lihat studi kasus E-Commerce Platform">
+                    <span class="project-image project-image-placeholder" role="img" aria-label="Pratinjau E-Commerce Platform" data-placeholder="E-Commerce Platform"></span>
+                    <span class="project-info">
+                        <span class="project-title">E-Commerce Platform</span>
+                        <span class="project-description">Platform belanja online dengan fitur pembayaran dan dashboard admin.</span>
+                        <span class="project-tags">
                             <span>React</span>
                             <span>Node.js</span>
                             <span>MongoDB</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/images/project-2.jpg" alt="Dashboard">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link" aria-label="Lihat Analytics Dashboard"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link" aria-label="Kode Analytics Dashboard di GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>Analytics Dashboard</h3>
-                        <p>Dashboard real-time untuk monitoring data bisnis dengan chart interaktif.</p>
-                        <div class="project-tags">
+                        </span>
+                        <span class="project-open-label">Buka studi kasus <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
+                </button>
+                <button class="project-card tilt-card" type="button" data-project="dashboard" data-technologies="vue" aria-haspopup="dialog" aria-label="Lihat studi kasus Analytics Dashboard">
+                    <span class="project-image project-image-placeholder" role="img" aria-label="Pratinjau Analytics Dashboard" data-placeholder="Analytics Dashboard"></span>
+                    <span class="project-info">
+                        <span class="project-title">Analytics Dashboard</span>
+                        <span class="project-description">Dashboard real-time untuk monitoring data bisnis dengan chart interaktif.</span>
+                        <span class="project-tags">
                             <span>Vue.js</span>
                             <span>Express</span>
                             <span>Chart.js</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/images/project-3.jpg" alt="SafeEdu">
-                        <div class="project-overlay">
-                            <a href="https://safe-edu.kodingan.web.id/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka SafeEdu"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/AdiPutra3421/SafeEdu.git" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Kode SafeEdu di GitHub"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <h3>SafeEdu </h3>
-                        <p>SafeEdu – Sistem Informasi Pelaporan Kerusakan Fasilitas dan Pelanggaran Kode Etik di Lingkungan Sekolah.</p>
-                        <div class="project-tags">
+                        </span>
+                        <span class="project-open-label">Buka studi kasus <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
+                </button>
+                <button class="project-card tilt-card" type="button" data-project="safeedu" data-technologies="laravel php" aria-haspopup="dialog" aria-label="Lihat studi kasus SafeEdu">
+                    <span class="project-image project-image-placeholder" role="img" aria-label="Pratinjau SafeEdu" data-placeholder="SafeEdu"></span>
+                    <span class="project-info">
+                        <span class="project-title">SafeEdu</span>
+                        <span class="project-description">Sistem informasi pelaporan kerusakan fasilitas dan pelanggaran kode etik di lingkungan sekolah.</span>
+                        <span class="project-tags">
                             <span>PHP</span>
                             <span>Laravel</span>
                             <span>MySQL</span>
-                        </div>
-                    </div>
-                </div>
+                        </span>
+                        <span class="project-open-label">Buka studi kasus <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </span>
+                </button>
+            </div>
+            <p class="project-empty" id="projectEmptyState" role="status" hidden>Belum ada proyek yang ditautkan ke teknologi ini.</p>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section class="experience section" id="experience">
+        <div class="container">
+            <h2 class="section-title">Timeline <span class="highlight">Pengalaman</span></h2>
+            <div class="timeline" id="experienceTimeline">
+                <span class="timeline-track" aria-hidden="true"></span>
+                <span class="timeline-progress" id="timelineProgress" aria-hidden="true"></span>
+                <article class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <p class="timeline-period">2+ tahun</p>
+                    <h3>Pengembangan Aplikasi Web</h3>
+                    <p>Mengembangkan antarmuka responsif dan fitur full-stack menggunakan PHP, Laravel, JavaScript, serta database relasional.</p>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <p class="timeline-period">Proyek pilihan</p>
+                    <h3>SafeEdu — Sistem Informasi Sekolah</h3>
+                    <p>Mengembangkan sistem informasi sekolah untuk mendukung pelaporan kerusakan fasilitas dan pelanggaran kode etik.</p>
+                </article>
             </div>
         </div>
     </section>
+
+    <!-- TESTIMONIAL PLACEHOLDER -->
+    <section class="testimonials section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Sertifikat &amp; <span class="highlight">Testimoni</span></h2>
+            <div class="placeholder-grid">
+                <article class="placeholder-card">
+                    <i class="fas fa-certificate" aria-hidden="true"></i>
+                    <h3>Sertifikat</h3>
+                    <p>Tambahkan nama sertifikat, penerbit, tanggal, dan tautan verifikasi setelah data tersedia.</p>
+                </article>
+                <article class="placeholder-card">
+                    <i class="fas fa-quote-left" aria-hidden="true"></i>
+                    <h3>Testimoni</h3>
+                    <p>Tambahkan kutipan dan atribusi hanya setelah memperoleh izin dari pemberi testimoni.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <div class="project-modal" id="projectModal" hidden>
+        <div class="modal-backdrop" data-modal-close></div>
+        <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalSummary" tabindex="-1">
+            <button class="modal-close" type="button" aria-label="Tutup studi kasus">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="modal-gallery" id="modalGallery" role="group" aria-label="Galeri screenshot proyek"></div>
+            <div class="modal-content">
+                <p class="modal-eyebrow" id="modalCategory"></p>
+                <h2 id="modalTitle"></h2>
+                <p id="modalSummary"></p>
+                <dl class="case-study-grid">
+                    <div><dt>Masalah</dt><dd id="modalProblem"></dd></div>
+                    <div><dt>Peran Saya</dt><dd id="modalRole"></dd></div>
+                    <div><dt>Tantangan Teknis</dt><dd id="modalChallenge"></dd></div>
+                    <div><dt>Solusi</dt><dd id="modalSolution"></dd></div>
+                    <div><dt>Hasil</dt><dd id="modalOutcome"></dd></div>
+                </dl>
+                <h3>Tech stack</h3>
+                <div class="project-tags" id="modalTech"></div>
+                <div class="modal-links" id="modalLinks"></div>
+            </div>
+        </section>
+    </div>
 
     <!-- CONTACT SECTION -->
     <section class="contact section" id="contact">
@@ -206,22 +350,22 @@
             <div class="contact-content">
                 <div class="contact-info">
                     <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
                         <div>
                             <h4>Email</h4>
-                            <p id="contactEmail">adityaaliffahresi26@gmail.com</p>
+                            <p id="contactEmail">[GANTI_EMAIL_ASLI@gmail.com]</p>
                             <button class="copy-email-btn" id="copyEmail" type="button">Copy Email</button>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-phone"></i>
+                        <i class="fas fa-phone" aria-hidden="true"></i>
                         <div>
                             <h4>Telepon</h4>
-                            <p id="contactPhone">081231985629/script.js</p>
+                            <p id="contactPhone">Atur nomor telepon di js/script.js</p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
                         <div>
                             <h4>Lokasi</h4>
                             <p>Jember, Indonesia</p>
@@ -277,9 +421,6 @@
         <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/motion@12.23.24/dist/motion.js"></script>
-    <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>
