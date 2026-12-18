@@ -151,41 +151,169 @@ document.addEventListener('DOMContentLoaded', function () {
     // 5. FORM SUBMIT HANDLER
     // ==========================================
     const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    let toastTimer;
 
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+    function showToast(message, type) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.className = `toast toast--${type} is-visible`;
+        toastTimer = window.setTimeout(() => {
+            toast.classList.remove('is-visible');
+        }, 4500);
+    }
 
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const subject = document.getElementById('subject').value.trim();
-        const message = document.getElementById('message').value.trim();
+    // Atur email ini dengan membagi alamat menjadi bagian lokal dan domain.
+    const emailParts = ['GANTI_EMAIL_ASLI', 'gmail.com'];
+    const emailAddress = emailParts.join('@');
+    const emailIsConfigured = emailParts[0] !== 'GANTI_EMAIL_ASLI';
+    const contactEmail = document.getElementById('contactEmail');
+    const copyEmailButton = document.getElementById('copyEmail');
 
-        // Validasi sederhana
-        if (!name || !email || !subject || !message) {
-            alert('Mohon lengkapi semua field!');
+    contactEmail.textContent = emailIsConfigured
+        ? emailAddress
+        : '[GANTI_EMAIL_ASLI@gmail.com]';
+
+    // Nomor ditampilkan dinamis agar tidak tertulis utuh di HTML.
+    document.getElementById('contactPhone').textContent =
+        ['+62', '812', '3198', '5629'].join(' ');
+
+    copyEmailButton.addEventListener('click', async () => {
+        if (!emailIsConfigured) {
+            showToast('Atur alamat email terlebih dahulu di js/script.js.', 'error');
             return;
         }
 
-        // Validasi email
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            alert('Format email tidak valid!');
-            return;
+        try {
+            await navigator.clipboard.writeText(emailAddress);
+            showToast('Tersalin!', 'success');
+        } catch (error) {
+            showToast('Email tidak dapat disalin. Periksa izin clipboard browser.', 'error');
         }
-
-        // Simulasi pengiriman (di production, kirim ke API)
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Mengirim...';
-        submitBtn.disabled = true;
-
-        setTimeout(() => {
-            alert(`Terima kasih ${name}! Pesan Anda sudah terkirim.`);
-            contactForm.reset();
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-        }, 1500);
     });
+
+    const contactFields = ['name', 'email', 'subject', 'message'].map(
+        id => document.getElementById(id)
+    );
+    const messageField = document.getElementById('message');
+    const messageCount = document.getElementById('messageCount');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function validateField(field, showEmptyError) {
+        const value = field.value.trim();
+        let errorMessage = '';
+
+        if (!value && showEmptyError) {
+            errorMessage = 'Field ini wajib diisi.';
+        } else if (value && field.id === 'email' && !emailRegex.test(value)) {
+            errorMessage = 'Masukkan alamat email yang valid.';
+        } else if (value && field.minLength > 0 && value.length < field.minLength) {
+            errorMessage = `Isi minimal ${field.minLength} karakter.`;
+        } else if (field.maxLength > 0 && value.length > field.maxLength) {
+            errorMessage = `Isi maksimal ${field.maxLength} karakter.`;
+        }
+
+        const errorElement = document.getElementById(`${field.id}Error`);
+        errorElement.textContent = errorMessage;
+        field.setAttribute('aria-invalid', String(Boolean(errorMessage)));
+        return !errorMessage;
+    }
+
+    function updateMessageCount() {
+        messageCount.textContent = `${messageField.value.length}/1000 karakter`;
+    }
+
+    contactFields.forEach(field => {
+        field.addEventListener('input', () => {
+            validateField(field, field.dataset.touched === 'true');
+            if (field === messageField) updateMessageCount();
+        });
+
+        field.addEventListener('blur', () => {
+            field.dataset.touched = 'true';
+            validateField(field, true);
+        });
+    });
+
+    const portrait = document.querySelector('.hero-image img');
+    const portraitFallback = new URL(portrait.dataset.fallback, document.baseURI).href;
+
+    function usePortraitFallback() {
+        if (portrait.src !== portraitFallback) portrait.src = portraitFallback;
+    }
+
+    portrait.addEventListener('error', usePortraitFallback);
+    if (portrait.complete && portrait.naturalWidth === 0) usePortraitFallback();
+
+    contactForm.addEventListener('submit', async event => {
+        event.preventDefault();
+
+        const isValid = contactFields
+            .map(field => {
+                field.dataset.touched = 'true';
+                return validateField(field, true);
+            })
+            .every(Boolean);
+
+        if (!isValid) {
+            const firstInvalidField = contactFields.find(
+                field => field.getAttribute('aria-invalid') === 'true'
+            );
+            firstInvalidField.focus();
+            showToast('Periksa kembali field yang ditandai.', 'error');
+            return;
+        }
+
+        contactFields.forEach(field => {
+            field.value = field.value.trim();
+        });
+
+        if (document.getElementById('contactWebsite').value) {
+            showToast('Pengiriman tidak dapat diproses.', 'error');
+            return;
+        }
+
+        if (contactForm.action.includes('/YOUR_FORMSPREE_ID')) {
+            showToast('Form belum dikonfigurasi. Isi Formspree ID di index.html.', 'error');
+            return;
+        }
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+        submitButton.textContent = 'Mengirim...';
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { Accept: 'application/json' }
+            });
+
+            if (!response.ok) {
+                showToast(`Pesan gagal dikirim (HTTP ${response.status}). Coba lagi nanti.`, 'error');
+                return;
+            }
+
+            showToast('Terima kasih! Pesan Anda berhasil dikirim.', 'success');
+            contactForm.reset();
+            contactFields.forEach(field => {
+                field.removeAttribute('aria-invalid');
+                field.dataset.touched = 'false';
+                document.getElementById(`${field.id}Error`).textContent = '';
+            });
+            updateMessageCount();
+        } catch (error) {
+            showToast('Terjadi kendala jaringan. Periksa koneksi lalu coba lagi.', 'error');
+        } finally {
+            submitButton.disabled = false;
+            submitButton.removeAttribute('aria-busy');
+            submitButton.textContent = originalButtonText;
+        }
+    });
+
+    // Aktifkan Cloudflare Turnstile/reCAPTCHA di sisi backend untuk proteksi CAPTCHA.
 
     // ==========================================
     // 6. NAVBAR SCROLL EFFECT

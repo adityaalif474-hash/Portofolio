@@ -47,14 +47,14 @@
                     <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
                 </div>
                 <div class="hero-social">
-                    <a href="https://github.com/adityaalif474-hash" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/aditya-alif-fahresi-09b0a021b/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://twitter.com/AdityaAlifFahr" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://github.com/adityaalif474-hash" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/aditya-alif-fahresi-09b0a021b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/AdityaAlifFahr" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
             <div class="hero-image">
                 <div class="image-wrapper">
-                    <img src="assets/images/Formal.jpeg" alt="Aditya Alif Fahresi" onerror="this.src='https://via.placeholder.com/400x400/667eea/ffffff?text=AF'">
+                    <img src="assets/images/formal.webp" data-fallback="assets/images/formal.jpg" alt="Aditya Alif Fahresi">
                 </div>
             </div>
         </div>
@@ -143,10 +143,10 @@
             <div class="projects-grid">
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="assets/images/project-1.jpg" alt="E-Commerce" onerror="this.src='https://via.placeholder.com/400x250/667eea/ffffff?text=E-Commerce'">
+                        <img src="assets/images/project-1.jpg" alt="E-Commerce">
                         <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="project-link" aria-label="Lihat E-Commerce Platform"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link" aria-label="Kode E-Commerce Platform di GitHub"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
                     <div class="project-info">
@@ -161,10 +161,10 @@
                 </div>
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="assets/images/project-2.jpg" alt="Dashboard" onerror="this.src='https://via.placeholder.com/400x250/764ba2/ffffff?text=Dashboard'">
+                        <img src="assets/images/project-2.jpg" alt="Dashboard">
                         <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="project-link" aria-label="Lihat Analytics Dashboard"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link" aria-label="Kode Analytics Dashboard di GitHub"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
                     <div class="project-info">
@@ -179,10 +179,10 @@
                 </div>
                 <div class="project-card">
                     <div class="project-image">
-                        <img src="assets/images/project-3.jpg" alt="SafeEdu" onerror="this.src='https://via.placeholder.com/400x250/667eea/ffffff?text=SafeEdu'">
+                        <img src="assets/images/project-3.jpg" alt="SafeEdu">
                         <div class="project-overlay">
-                            <a href="https://safe-edu.kodingan.web.id/" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/AdiPutra3421/SafeEdu.git" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
+                            <a href="https://safe-edu.kodingan.web.id/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Buka SafeEdu"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://github.com/AdiPutra3421/SafeEdu.git" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Kode SafeEdu di GitHub"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
                     <div class="project-info">
@@ -209,14 +209,15 @@
                         <i class="fas fa-envelope"></i>
                         <div>
                             <h4>Email</h4>
-                            <p>adityaaliffahresi26@email.com</p>
+                            <p id="contactEmail">adityaaliffahresi26@gmail.com</p>
+                            <button class="copy-email-btn" id="copyEmail" type="button">Copy Email</button>
                         </div>
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-phone"></i>
                         <div>
                             <h4>Telepon</h4>
-                            <p>+62 81231985629</p>
+                            <p id="contactPhone">081231985629/script.js</p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -227,24 +228,42 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" id="contactForm">
+                <!-- Ganti YOUR_FORMSPREE_ID dengan ID form dari https://formspree.io/ sebelum deploy. -->
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" novalidate>
                     <div class="form-group">
-                        <input type="text" id="name" placeholder="Nama Lengkap" required>
+                        <label class="sr-only" for="name">Nama lengkap</label>
+                        <input type="text" id="name" name="name" placeholder="Nama Lengkap" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="nameError">
+                        <small class="field-error" id="nameError"></small>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" placeholder="Email" required>
+                        <label class="sr-only" for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" maxlength="254" required aria-describedby="emailError">
+                        <small class="field-error" id="emailError"></small>
                     </div>
                     <div class="form-group">
-                        <input type="text" id="subject" placeholder="Subjek" required>
+                        <label class="sr-only" for="subject">Subjek</label>
+                        <input type="text" id="subject" name="subject" placeholder="Subjek" minlength="3" maxlength="120" required aria-describedby="subjectError">
+                        <small class="field-error" id="subjectError"></small>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" rows="5" placeholder="Pesan Anda" required></textarea>
+                        <label class="sr-only" for="message">Pesan Anda</label>
+                        <textarea id="message" name="message" rows="5" maxlength="1000" placeholder="Pesan Anda" required aria-describedby="messageError messageCount"></textarea>
+                        <div class="message-meta">
+                            <small class="field-error" id="messageError"></small>
+                            <small id="messageCount">0/1000 karakter</small>
+                        </div>
+                    </div>
+                    <div class="honeypot" aria-hidden="true">
+                        <label for="contactWebsite">Jangan isi kolom ini</label>
+                        <input type="text" id="contactWebsite" name="_gotcha" tabindex="-1" autocomplete="off">
                     </div>
                     <button type="submit" class="btn btn-primary">Kirim Pesan</button>
                 </form>
             </div>
         </div>
     </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -254,8 +273,8 @@
     </footer>
 
     <!-- SCROLL TO TOP -->
-    <button class="scroll-top" id="scrollTop">
-        <i class="fas fa-arrow-up"></i>
+    <button class="scroll-top" id="scrollTop" type="button" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
